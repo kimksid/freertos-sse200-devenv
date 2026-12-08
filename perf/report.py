@@ -4,7 +4,7 @@ import re, subprocess, sys, time, pexpect
 
 ELF = sys.argv[1] if len(sys.argv) > 1 else "build/app.elf"
 QEMU = ["qemu-system-arm", "-machine", "mps2-an521", "-cpu", "cortex-m33", "-nographic",
-        "-monitor", "none", "-serial", "stdio", "-kernel", ELF, "-icount", "shift=0"]
+        "-monitor", "none", "-serial", "stdio", "-kernel", ELF, "-icount", "shift=0,sleep=off"]
 
 def sh(cmd):
     return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
@@ -39,7 +39,7 @@ def main():
         "## 실행 중 힙·스택 (FreeRTOS API)", "",
         f"- 힙 여유: {st[0]} B, 최소 여유: {st[1]} B (configTOTAL_HEAP_SIZE 65536 B)",
         f"- 스택 high-water(남은 워드): hb={st[2]}, cmd={st[3]}", "",
-        "## 결정적 실행 시간 (QEMU -icount shift=0, 3회)", "",
+        "## 결정적 실행 시간 (QEMU -icount shift=0,sleep=off, 3회)", "",
         f"- 부팅 시 큐 send/receive 2000회: 타이머0 틱(25 MHz) = {ticks}",
         f"- 편차: {max(ticks)-min(ticks)} (요구: 0) → {'PASS' if max(ticks)==min(ticks) else 'FAIL'}",
         f"- 측정 소요: {dt:.1f}s", "",
