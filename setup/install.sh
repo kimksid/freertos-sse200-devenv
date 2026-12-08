@@ -13,8 +13,9 @@ $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recomme
 
 # FreeRTOS 커널 소스: 공식 저장소에서 내려받아 V11.3.0에 고정 (수정 금지)
 git submodule update --init --depth 1 third_party/FreeRTOS-Kernel 2>/dev/null || git submodule update --init third_party/FreeRTOS-Kernel
-actual=$(git -C third_party/FreeRTOS-Kernel describe --tags --exact-match 2>/dev/null || echo unknown)
-[ "$actual" = "$FREERTOS_KERNEL_TAG" ] || { echo "오류: FreeRTOS-Kernel이 $actual (기대 $FREERTOS_KERNEL_TAG)"; exit 1; }
+sha=$(git -C third_party/FreeRTOS-Kernel rev-parse HEAD)
+[ "$sha" = "$FREERTOS_KERNEL_COMMIT" ] || { echo "오류: FreeRTOS-Kernel 커밋 $sha (기대 $FREERTOS_KERNEL_TAG = $FREERTOS_KERNEL_COMMIT)"; exit 1; }
+actual="$FREERTOS_KERNEL_TAG (${sha:0:7})"
 
 echo "== 설치 확인 =="
 arm-none-eabi-gcc --version | head -1
