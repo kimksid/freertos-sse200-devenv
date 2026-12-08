@@ -9,7 +9,7 @@ source setup/versions.env
 
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 $SUDO apt-get update
-$SUDO DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${APT_PACKAGES}
+$SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${APT_PACKAGES}
 
 # FreeRTOS 커널 소스: 공식 저장소에서 내려받아 V11.3.0에 고정 (수정 금지)
 git submodule update --init --depth 1 third_party/FreeRTOS-Kernel 2>/dev/null || git submodule update --init third_party/FreeRTOS-Kernel
