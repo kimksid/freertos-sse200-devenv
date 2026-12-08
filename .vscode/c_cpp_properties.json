@@ -1,0 +1,15 @@
+{
+  "configurations": [
+    {
+      "name": "an521",
+      "compilerPath": "/usr/bin/arm-none-eabi-gcc",
+      "compilerArgs": ["-mcpu=cortex-m33", "-mthumb"],
+      "includePath": ["${workspaceFolder}/app", "${workspaceFolder}/bsp/an521",
+                      "${workspaceFolder}/third_party/FreeRTOS-Kernel/include",
+                      "${workspaceFolder}/third_party/FreeRTOS-Kernel/portable/GCC/ARM_CM33_NTZ/non_secure"],
+      "cStandard": "gnu11",
+      "intelliSenseMode": "linux-gcc-arm"
+    }
+  ],
+  "version": 4
+}

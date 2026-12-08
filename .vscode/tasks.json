@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "build", "type": "shell", "command": "make -j", "group": { "kind": "build", "isDefault": true }, "problemMatcher": ["$gcc"] },
+    { "label": "run (QEMU)", "type": "shell", "command": "make run", "isBackground": false, "problemMatcher": [] },
+    { "label": "test (QEMU UART)", "type": "shell", "command": "make test", "group": "test", "problemMatcher": [] },
+    { "label": "perf report", "type": "shell", "command": "make perf", "problemMatcher": [] },
+    {
+      "label": "qemu-gdb", "type": "shell", "command": "make debug", "isBackground": true, "dependsOn": "build",
+      "problemMatcher": { "pattern": { "regexp": "^__never__$" }, "background": { "activesBegin": ".", "beginsPattern": ".", "endsPattern": "." } }
+    }
+  ]
+}

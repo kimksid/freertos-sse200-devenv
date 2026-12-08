@@ -1,0 +1,33 @@
+# R-FR-06: 빌드 → QEMU UART 테스트 → 성능 측정 (GitHub 호스팅 러너, 공개 저장소 무료)
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: 도구 설치 (apt, QEMU 빌드 없음)
+        run: ./setup/install.sh
+      - name: 빌드
+        run: make -j4
+      - name: QEMU UART 테스트
+        run: make test
+      - name: 성능 측정
+        run: |
+          make perf
+          cat build/perf-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 텍스트 리포트 보관
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            build/test_uart.log
+            build/perf-report.md
+          retention-days: 14

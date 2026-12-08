@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "QEMU mps2-an521 (gdb-multiarch)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/app.elf",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb-multiarch",
+      "miDebuggerServerAddress": "localhost:1234",
+      "preLaunchTask": "qemu-gdb",
+      "stopAtEntry": true,
+      "setupCommands": [ { "text": "set architecture armv8-m.main" } ]
+    }
+  ]
+}
